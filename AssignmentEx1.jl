@@ -1,4 +1,3 @@
-module AssignmentEx1
 using Pkg
 Pkg.activate("julia_venv")
 
@@ -7,8 +6,6 @@ using Graphs
 using Hypatia
 using LinearAlgebra
 import MathOptInterface as MOI
-
-export theta, test_theta
 
 # Lovász theta number
 function theta(G::SimpleGraph{Int})
@@ -63,9 +60,8 @@ function test_theta()
     println("C7: ", theta(G4), " (expected ≈ 3.317)")
 end
 
-end
 
+############## AUTO RUN ##############
 if abspath(PROGRAM_FILE) == @__FILE__
-    using .AssignmentEx1
-    AssignmentEx1.test_theta()
+    test_theta()
 end
